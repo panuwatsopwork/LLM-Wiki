@@ -382,6 +382,56 @@ section:last-of-type{border-bottom:none}
 .ref-card:hover .ref-card-arrow{transform:translate(2px,-2px);color:var(--amber)}
 .ref-card-yt:hover .ref-card-arrow{color:#ff4444}
 
+/* ── HONEST BANNER ── */
+.honest-banner{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.3);border-radius:var(--radius);padding:1.125rem 1.25rem;margin:0 0 1.75rem}
+.honest-icon{font-size:1.5rem;flex-shrink:0;margin-top:1px}
+.honest-title{font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.honest-desc{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+/* ── RISK CARDS ── */
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;margin:1.5rem 0}
+.risk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.125rem;border-top:3px solid}
+.risk-high{border-top-color:var(--red)}
+.risk-med{border-top-color:var(--amber)}
+.risk-low{border-top-color:var(--blue)}
+.risk-header{display:flex;align-items:flex-start;gap:.625rem;margin-bottom:.625rem;flex-wrap:wrap}
+.risk-badge{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,107,107,.15);color:var(--red);white-space:nowrap;margin-top:2px}
+.risk-badge-med{background:rgba(245,166,35,.15);color:var(--amber)}
+.risk-badge-low{background:rgba(74,158,255,.15);color:var(--blue)}
+.risk-header h4{font-size:.875rem;font-weight:700;color:var(--text);line-height:1.3}
+.risk-card p{font-size:.825rem;color:var(--text2);line-height:1.55;margin-bottom:.75rem}
+.risk-example{background:var(--bg);border-left:2px solid var(--border2);padding:.5rem .75rem;margin-bottom:.75rem;border-radius:0 4px 4px 0}
+.risk-ex-label{display:block;font-size:.7rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.risk-example{font-size:.8rem;color:var(--text2);line-height:1.5}
+@media(max-width:700px){.risk-grid{grid-template-columns:1fr}}
+
+/* ── UPGRADE TIERS ── */
+.upgrade-tiers{display:flex;flex-direction:column;gap:1.5rem;margin:1.5rem 0}
+.upgrade-tier{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.tier-label{padding:.625rem 1.25rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tier-now{background:rgba(77,222,128,.1);color:var(--green)}
+.tier-mid{background:rgba(245,166,35,.1);color:var(--amber)}
+.tier-adv{background:rgba(255,107,107,.1);color:var(--red)}
+.adv-note{font-size:.8rem;color:var(--red);padding:.5rem 1.25rem;background:rgba(255,107,107,.06);border-bottom:1px solid var(--border)}
+.tier-items{padding:.875rem 1.25rem;display:flex;flex-direction:column;gap:.875rem}
+.tier-item{display:flex;align-items:flex-start;gap:.875rem}
+.tier-item-icon{width:34px;height:34px;border-radius:var(--radius-sm);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border:1px solid var(--border)}
+.tier-item-title{font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.tier-item-title code{font-family:"DM Mono",monospace;font-size:.8rem;background:var(--bg);padding:1px 5px;border-radius:3px;border:1px solid var(--border)}
+.tier-item-desc{font-size:.8rem;color:var(--text2);line-height:1.5}
+
+/* ── VERDICT GRID ── */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+.verdict-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.125rem}
+.verdict-yes{border-top:3px solid var(--green)}
+.verdict-no{border-top:3px solid var(--red)}
+.verdict-title{font-size:.875rem;font-weight:700;margin-bottom:.75rem}
+.verdict-yes .verdict-title{color:var(--green)}
+.verdict-no .verdict-title{color:var(--red)}
+.verdict-item{font-size:.825rem;color:var(--text2);padding:.35rem 0;border-bottom:1px solid var(--border);line-height:1.4}
+.verdict-item:last-child{border-bottom:none}
+@media(max-width:600px){.verdict-grid{grid-template-columns:1fr}}
+
 /* ── UTIL ── */
 .prose{font-size:.9375rem;color:var(--text2);line-height:1.75;margin-bottom:1rem}
 .prose strong{color:var(--text);font-weight:600}
@@ -444,7 +494,7 @@ section:last-of-type{border-bottom:none}
     </a>
     <a class="nav-item" href="#s8" onclick="setActive(this)">
       <span class="nav-num">08</span>
-      <span class="nav-text">สิ่งที่ต้องระวัง</span>
+      <span class="nav-text">ความเสี่ยง & ข้อจำกัด</span>
     </a>
     <a class="nav-item" href="#s9" onclick="setActive(this)">
       <span class="nav-num">09</span>
@@ -453,6 +503,10 @@ section:last-of-type{border-bottom:none}
     <a class="nav-item" href="#s10" onclick="setActive(this)">
       <span class="nav-num">10</span>
       <span class="nav-text">สรุป</span>
+    </a>
+    <a class="nav-item" href="#s11" onclick="setActive(this)">
+      <span class="nav-num">11</span>
+      <span class="nav-text">เสริมระบบให้ดีขึ้น</span>
     </a>
   </div>
   <div class="sidebar-footer">
@@ -904,33 +958,89 @@ section:last-of-type{border-bottom:none}
   </div><!-- /content-inner -->
 </section>
 
-<!-- S8: ข้อควรระวัง -->
+<!-- S8: ความเสี่ยงและข้อจำกัด -->
 <section id="s8">
   <div class="content-inner">
   <div class="section-header">
     <span class="section-number">บทที่ 08</span>
     <div class="section-header-text">
-      <h2>สิ่งที่ต้องระวัง</h2>
-      <p>3 กับดักที่พบบ่อย และวิธีแก้</p>
+      <h2>ความเสี่ยง & ข้อจำกัดที่ต้องรู้</h2>
+      <p>LLM Wiki ไม่ใช่ silver bullet — เข้าใจข้อจำกัดก่อนนำไปใช้</p>
     </div>
   </div>
 
-  <div class="warn-cards">
-    <div class="warn-card yellow">
-      <h4>⚠️ Wiki Drift</h4>
-      <p>ถ้า commit โค้ดโดยไม่ update wiki ทีมจะเลิกเชื่อถือ wiki — เป็นปัญหาที่พบบ่อยที่สุด</p>
-      <div class="warn-fix">แก้: ใส่ใน PR checklist → "wiki อัพเดทแล้ว?" ก่อน merge ทุกครั้ง</div>
+  <div class="honest-banner">
+    <div class="honest-icon">⚖️</div>
+    <div>
+      <div class="honest-title">ข้อเท็จจริงที่ต้องยอมรับ</div>
+      <div class="honest-desc">LLM Wiki คือ <strong>workflow improvement</strong> ไม่ใช่ AI improvement — มันทำให้ทีมมีระเบียบขึ้น ไม่ได้ทำให้ LLM ฉลาดขึ้น และถ้าทีมไม่มีวินัย wiki จะกลายเป็น liability มากกว่า asset</div>
     </div>
-    <div class="warn-card red">
-      <h4>📚 Over-documenting</h4>
-      <p>อย่าพยายามทำทุกอย่างพร้อมกัน จะเหนื่อยและเลิกทำ</p>
-      <div class="warn-fix">แก้: เริ่มจากแค่ 2 ไฟล์ — architecture.md + runbooks.md แล้วขยายเมื่อต้องการ</div>
+  </div>
+
+  <div class="risk-grid">
+
+    <div class="risk-card risk-high">
+      <div class="risk-header">
+        <span class="risk-badge">ความเสี่ยงสูง</span>
+        <h4>Wiki เป็นข้อมูลทุติยภูมิเสมอ</h4>
+      </div>
+      <p>booking.md ที่ AI เขียนให้ ไม่ใช่ source of truth — โค้ดจริงที่ run อยู่คือ source of truth เสมอ wiki คือ "การตีความ" ที่มี information loss อยู่เสมอ</p>
+      <div class="risk-example">
+        <span class="risk-ex-label">ตัวอย่างปัญหา</span>
+        wiki บอก flow A แต่โค้ดจริงทำ flow B → AI implement ตาม wiki → bug ที่ตรวจจับยาก
+      </div>
+      <div class="warn-fix">⚡ แก้: อย่าให้ AI ตัดสินใจ critical path จาก wiki อย่างเดียว ให้อ่านโค้ดจริงประกอบเสมอ</div>
     </div>
-    <div class="warn-card blue">
-      <h4>🔍 Context Window</h4>
-      <p>Claude.ai ไม่ได้อ่าน repo โดยตรง ต้อง paste เนื้อหา wiki เข้ามาเอง</p>
-      <div class="warn-fix">แก้: ถ้าต้องการให้ AI เข้าถึง repo โดยตรง → ใช้ Claude Code แทน claude.ai</div>
+
+    <div class="risk-card risk-high">
+      <div class="risk-header">
+        <span class="risk-badge">ความเสี่ยงสูง</span>
+        <h4>Wiki Drift — โค้ดเปลี่ยน wiki ไม่ตาม</h4>
+      </div>
+      <p>ยิ่งทีมใหญ่ ยิ่ง merge เร็ว โอกาสที่ wiki จะ stale ยิ่งสูง เมื่อทีมเริ่มไม่เชื่อถือ wiki ระบบทั้งหมดพังเพราะ AI เชื่อ wiki ที่ผิด</p>
+      <div class="risk-example">
+        <span class="risk-ex-label">สัญญาณเตือน</span>
+        มีคนในทีมบอกว่า "อย่าเชื่อ wiki นะ มันเก่าแล้ว" — นั่นแปลว่าระบบล้มเหลวแล้ว
+      </div>
+      <div class="warn-fix">⚡ แก้: บังคับ PR checklist + ใส่ <code>last_updated</code> ทุกไฟล์ + auto-flag ถ้าไฟล์ไม่ได้แตะนานเกิน 30 วัน</div>
     </div>
+
+    <div class="risk-card risk-med">
+      <div class="risk-header">
+        <span class="risk-badge risk-badge-med">ความเสี่ยงกลาง</span>
+        <h4>Garbage In, Garbage Out</h4>
+      </div>
+      <p>ถ้า spec ที่ Claude เขียนลง wiki ผิด → Cursor implement ตาม spec ผิดนั้นอย่างตั้งใจ ได้โค้ดที่ดูสมเหตุสมผล แต่ทำงานผิด</p>
+      <div class="warn-fix">⚡ แก้: ทุก spec ที่เขียนลง wiki ต้องผ่านคนใน team review ก่อน อย่าให้ AI → wiki → AI โดยไม่มีคนเห็น</div>
+    </div>
+
+    <div class="risk-card risk-med">
+      <div class="risk-header">
+        <span class="risk-badge risk-badge-med">ความเสี่ยงกลาง</span>
+        <h4>ไม่แก้ Hallucination ในตัว LLM</h4>
+      </div>
+      <p>LLM ยังสามารถ hallucinate ได้เสมอถ้า context ไม่พอ wiki แค่ "ลด surface area" ของความผิดพลาด ไม่ได้กำจัด — Latent space ที่เป็น "วุ้นเละ" ยังอยู่ในโมเดล</p>
+      <div class="warn-fix">⚡ แก้: verify output จาก AI กับ source code จริงเสมอ โดยเฉพาะ logic สำคัญ</div>
+    </div>
+
+    <div class="risk-card risk-low">
+      <div class="risk-header">
+        <span class="risk-badge risk-badge-low">ควรรู้ไว้</span>
+        <h4>Token Cost สะสมตาม Wiki ที่ใหญ่ขึ้น</h4>
+      </div>
+      <p>ยิ่ง wiki ใหญ่ ยิ่งใช้ token มากขึ้นทุก session Claude Code ส่ง context ทั้งหมดกับทุก request ถ้า wiki มี 50 ไฟล์ ทุกคำถามแพงขึ้น</p>
+      <div class="warn-fix">⚡ แก้: เลือก load เฉพาะ wiki ที่เกี่ยวข้องกับงานนั้น ไม่ใช่ทั้งหมดทุกครั้ง</div>
+    </div>
+
+    <div class="risk-card risk-low">
+      <div class="risk-header">
+        <span class="risk-badge risk-badge-low">ควรรู้ไว้</span>
+        <h4>Over-documenting ทำให้เลิกทำ</h4>
+      </div>
+      <p>ถ้าพยายาม document ทุกอย่างตั้งแต่แรก จะเหนื่อยและเลิกทำใน 2 สัปดาห์ wiki ที่ไม่มีใครดูแลแย่กว่าไม่มี wiki</p>
+      <div class="warn-fix">⚡ แก้: เริ่มจาก architecture.md + runbooks.md สองไฟล์ก่อน ขยายเมื่อรู้สึกว่าต้องการจริงๆ</div>
+    </div>
+
   </div>
   </div><!-- /content-inner -->
 </section>
@@ -1003,16 +1113,33 @@ section:last-of-type{border-bottom:none}
     <div class="summary-growth">
       <div class="growth-item">
         <div class="num">↑</div>
-        <p>ความเร็วของทีม ยิ่งใช้นาน wiki ยิ่งฉลาด</p>
+        <p>ความเร็วของทีม ถ้าทีมมีวินัย maintain</p>
       </div>
       <div class="growth-item">
         <div class="num">↓</div>
-        <p>ข้อผิดพลาด เพราะ Cursor รับ spec ที่ชัดแล้ว</p>
+        <p>ข้อผิดพลาด เมื่อ spec ชัดและ verified แล้ว</p>
       </div>
       <div class="growth-item">
         <div class="num">∞</div>
-        <p>ความรู้สะสม ไม่หายไปกับคนที่ลาออก</p>
+        <p>ความรู้สะสม ถ้า wiki ไม่ drift จากโค้ดจริง</p>
       </div>
+    </div>
+  </div>
+
+  <div class="verdict-grid">
+    <div class="verdict-card verdict-yes">
+      <div class="verdict-title">✓ เหมาะถ้า...</div>
+      <div class="verdict-item">ทีมมีวินัย update wiki พร้อมโค้ด</div>
+      <div class="verdict-item">ต้องการลด repetitive questions ในทีม</div>
+      <div class="verdict-item">Onboarding บ่อย หรือมี knowledge loss</div>
+      <div class="verdict-item">เริ่มต้นด้วย 2 ไฟล์ก่อน ขยายทีหลัง</div>
+    </div>
+    <div class="verdict-card verdict-no">
+      <div class="verdict-title">✗ ระวังถ้า...</div>
+      <div class="verdict-item">ทีมไม่มีเวลา maintain — wiki จะ stale เร็ว</div>
+      <div class="verdict-item">เชื่อ wiki 100% โดยไม่ verify โค้ดจริง</div>
+      <div class="verdict-item">หวังว่า AI จะฉลาดขึ้นเพราะมี wiki</div>
+      <div class="verdict-item">Document ทุกอย่างตั้งแต่วันแรก</div>
     </div>
   </div>
 
@@ -1051,6 +1178,122 @@ section:last-of-type{border-bottom:none}
     </a>
 
   </div>
+  </div><!-- /content-inner -->
+</section>
+
+
+<!-- S11: เสริมระบบให้ดีขึ้น -->
+<section id="s11">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 11</span>
+    <div class="section-header-text">
+      <h2>จะเสริมระบบให้ดีขึ้นได้อย่างไร?</h2>
+      <p>จาก practical fixes ไปจนถึง advanced architecture</p>
+    </div>
+  </div>
+
+  <div class="upgrade-tiers">
+
+    <div class="upgrade-tier">
+      <div class="tier-label tier-now">ทำได้เลยวันนี้</div>
+      <div class="tier-items">
+        <div class="tier-item">
+          <div class="tier-item-icon">📅</div>
+          <div>
+            <div class="tier-item-title">ใส่ <code>last_updated</code> ทุกไฟล์</div>
+            <div class="tier-item-desc">รู้ทันทีว่า wiki page ไหน stale เกินไป ตั้งกฎว่าถ้าเกิน 30 วันต้อง review</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">✅</div>
+          <div>
+            <div class="tier-item-title">บังคับ PR checklist</div>
+            <div class="tier-item-desc">"มี wiki page ที่ต้อง update จาก PR นี้ไหม?" — ถ้าไม่ทำ ไม่ merge</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">🔍</div>
+          <div>
+            <div class="tier-item-title">โค้ดจริงก่อนเสมอ wiki เป็นแค่ context เสริม</div>
+            <div class="tier-item-desc">บอก Cursor ว่า "อ่านโค้ดจริงก่อน แล้วใช้ wiki เป็น context เสริม" ไม่ใช่เชื่อ wiki อย่างเดียว</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">👁️</div>
+          <div>
+            <div class="tier-item-title">Human review ทุก spec ก่อนลง wiki</div>
+            <div class="tier-item-desc">ห้าม AI → wiki → AI โดยไม่มีคนเห็น ทุก spec ต้องมีคนใน team confirm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="upgrade-tier">
+      <div class="tier-label tier-mid">ระยะกลาง — ถ้าอยากจริงจัง</div>
+      <div class="tier-items">
+        <div class="tier-item">
+          <div class="tier-item-icon">🤖</div>
+          <div>
+            <div class="tier-item-title">Auto-diff on PR Merge</div>
+            <div class="tier-item-desc">ทุกครั้งที่ merge PR ให้ LLM compare โค้ดใหม่กับ wiki แล้ว flag ส่วนที่ต้อง update อัตโนมัติ</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">🔬</div>
+          <div>
+            <div class="tier-item-title">Wiki Validation Script</div>
+            <div class="tier-item-desc">script ตรวจว่า function/class ที่พูดถึงใน wiki ยังมีอยู่จริงในโค้ด ถ้าหายไปให้ fail CI</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">🏷️</div>
+          <div>
+            <div class="tier-item-title">Confidence Tagging</div>
+            <div class="tier-item-desc">mark แต่ละ section ว่า <code>verified</code> / <code>unverified</code> / <code>outdated</code> — AI จะรู้ว่าเชื่อได้แค่ไหน</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="upgrade-tier">
+      <div class="tier-label tier-adv">Advanced — Production Scale</div>
+      <div class="adv-note">⚠️ ซับซ้อนกว่ามาก เหมาะกับระบบที่ scale ใหญ่ ไม่แนะนำสำหรับทีม 2-5 คนที่เพิ่งเริ่ม</div>
+      <div class="tier-items">
+        <div class="tier-item">
+          <div class="tier-item-icon">🧬</div>
+          <div>
+            <div class="tier-item-title">Autoencoder + LLM</div>
+            <div class="tier-item-desc">บีบอัดข้อมูลดิบให้เล็กลงก่อนส่งให้ LLM อ่าน ประหยัด token แต่มี information loss และระบบซับซ้อนขึ้นมาก</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">🧲</div>
+          <div>
+            <div class="tier-item-title">Autoencoder + RAG</div>
+            <div class="tier-item-desc">ใช้ compressed vector แทน raw text ในการ retrieve ทำให้ semantic search แม่นขึ้น แต่ต้องมี infra vector database</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <div class="tier-item-icon">⚙️</div>
+          <div>
+            <div class="tier-item-title">Fine-tuning บน Codebase</div>
+            <div class="tier-item-desc">แทนที่จะใช้ external wiki ให้ train โมเดลบน codebase โดยตรง Recall สูงกว่า แต่ cost สูงมากและต้อง retrain ทุกครั้งที่โค้ดเปลี่ยน</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="honest-banner" style="margin-top:1.75rem;border-color:var(--teal);background:var(--teal-dim)">
+    <div class="honest-icon">🎯</div>
+    <div>
+      <div class="honest-title" style="color:var(--teal)">เลือกระดับที่เหมาะกับทีม</div>
+      <div class="honest-desc">ทีม 2-5 คน → ระดับแรกพอ ได้ผลจริงโดยไม่ต้องลงทุนมาก<br>ทีมใหญ่ที่ scale → ระดับกลาง<br>Product ที่ AI เป็นแกนหลัก → ระดับ Advanced</div>
+    </div>
+  </div>
+
   </div><!-- /content-inner -->
 </section>
 
