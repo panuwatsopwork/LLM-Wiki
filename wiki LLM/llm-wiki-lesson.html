@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Wiki — บทเรียนสำหรับนักพัฒนา</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;
+  --bg2:#161921;
+  --bg3:#1e2330;
+  --surface:#242936;
+  --surface2:#2d3344;
+  --amber:#f5a623;
+  --amber-dim:#7a5010;
+  --blue:#4a9eff;
+  --blue-dim:#1a3d6b;
+  --teal:#2dd4bf;
+  --teal-dim:#0d4a43;
+  --red:#ff6b6b;
+  --green:#4ade80;
+  --text:#e8eaf0;
+  --text2:#9ba3b5;
+  --text3:#5a6276;
+  --border:#2a3040;
+  --border2:#3a4255;
+  --radius:12px;
+  --radius-sm:8px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+
+/* ── PROGRESS BAR ── */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--amber),var(--teal));width:0%;z-index:1000;transition:width .15s}
+
+/* ── LAYOUT ── */
+.layout{min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;z-index:100;padding-bottom:2rem}
+.sidebar-logo{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid var(--border)}
+.sidebar-logo .badge{display:inline-block;background:var(--amber-dim);color:var(--amber);font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem}
+.sidebar-logo h1{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
+.sidebar-logo p{font-size:11px;color:var(--text3);margin-top:3px}
+.chapter-nav{padding:1rem 0}
+.chapter-nav-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:.25rem 1.25rem .5rem}
+.nav-item{display:flex;align-items:center;gap:.625rem;padding:.5rem 1.25rem;cursor:pointer;transition:all .2s;border-left:2px solid transparent;text-decoration:none}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--surface);border-left-color:var(--amber);color:var(--amber)}
+.nav-num{font-size:11px;font-weight:600;color:var(--text3);width:18px;flex-shrink:0;font-family:'DM Mono',monospace}
+.nav-item.active .nav-num{color:var(--amber)}
+.nav-text{font-size:13px;color:var(--text2);line-height:1.3}
+.nav-item.active .nav-text{color:var(--text)}
+.sidebar-footer{margin-top:auto;padding:1rem 1.25rem;border-top:1px solid var(--border)}
+.sidebar-footer p{font-size:11px;color:var(--text3);line-height:1.5}
+.sidebar-footer a{color:var(--amber);text-decoration:none}
+
+/* ── MAIN ── */
+.main{margin-left:260px;min-height:100vh;min-width:0}
+
+/* ── CONTENT INNER ── */
+.content-inner{max-width:860px;width:100%;margin:0 auto}
+
+/* ── LARGE SCREENS ── */
+@media(min-width:1280px){
+  .sidebar{width:280px}
+  .main{margin-left:280px}
+  .content-inner{max-width:920px}
+}
+@media(min-width:1600px){
+  .sidebar{width:300px}
+  .main{margin-left:300px}
+  .content-inner{max-width:1000px}
+  .hero h1{font-size:2.75rem}
+}
+@media(min-width:1920px){
+  .sidebar{width:320px}
+  .main{margin-left:320px}
+  .content-inner{max-width:1080px}
+  .hero h1{font-size:3rem}
+  .hero{padding:4rem 4rem 3.5rem}
+  section{padding:3.5rem 4rem}
+}
+@media(min-width:2560px){
+  .sidebar{width:360px}
+  .main{margin-left:360px}
+  .content-inner{max-width:1200px}
+  .hero h1{font-size:3.5rem}
+  .hero{padding:5rem 5rem 4rem}
+  section{padding:4rem 5rem}
+  .sidebar-logo h1{font-size:18px}
+  .nav-text{font-size:15px}
+  .nav-num{font-size:12px}
+  .prose{font-size:1.05rem}
+  .section-header-text h2{font-size:1.75rem}
+}
+
+/* ── HERO ── */
+.hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:3.5rem 3rem 3rem}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;background:var(--amber-dim);color:var(--amber);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.25rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:.875rem}
+.hero h1 span{color:var(--amber)}
+.hero p{font-size:1.05rem;color:var(--text2);max-width:560px;line-height:1.7}
+.hero-meta{display:flex;gap:1.5rem;margin-top:1.75rem;flex-wrap:wrap}
+.hero-meta-item{display:flex;align-items:center;gap:.4rem;font-size:12px;color:var(--text3)}
+.hero-meta-item span{color:var(--text2)}
+.lesson-progress{display:flex;align-items:center;gap:.75rem;margin-top:1.5rem;padding:1rem 1.25rem;background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.lesson-progress-label{font-size:12px;color:var(--text3)}
+.lesson-progress-bar{flex:1;height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--teal));border-radius:3px;width:0%;transition:width .5s ease}
+.lesson-progress-pct{font-size:12px;font-weight:600;color:var(--amber);font-family:'DM Mono',monospace;min-width:32px;text-align:right}
+
+/* ── SECTIONS ── */
+section{padding:3rem 3rem;border-bottom:1px solid var(--border);scroll-margin-top:0}
+section:last-of-type{border-bottom:none}
+.section-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:2rem}
+.section-number{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--amber);background:var(--amber-dim);padding:4px 10px;border-radius:20px;white-space:nowrap;margin-top:3px}
+.section-header-text h2{font-size:1.5rem;font-weight:700;color:var(--text);line-height:1.3}
+.section-header-text p{font-size:.9rem;color:var(--text2);margin-top:.25rem}
+
+/* ── PROBLEM CARDS ── */
+.problem-flow{display:flex;align-items:center;gap:0;margin:1.5rem 0;flex-wrap:wrap}
+.flow-step{background:var(--surface);border:1px solid var(--border);padding:.75rem 1.125rem;border-radius:var(--radius-sm);font-size:.875rem;color:var(--text2)}
+.flow-arrow{color:var(--text3);padding:0 .5rem;font-size:1.25rem}
+.flow-end{background:var(--red);color:white;font-weight:600;padding:.75rem 1.125rem;border-radius:var(--radius-sm);font-size:.875rem}
+.problem-list{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem}
+.problem-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);padding:1rem 1.125rem;border-radius:var(--radius-sm)}
+.problem-item p{font-size:.875rem;color:var(--text2);line-height:1.5}
+
+/* ── COMPARISON TABLE ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0}
+.compare-col{border-radius:var(--radius);overflow:hidden}
+.compare-col-header{padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem}
+.compare-col-header h3{font-size:.9rem;font-weight:700}
+.compare-col-header .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.compare-col.rag .compare-col-header{background:var(--surface2)}
+.compare-col.rag .dot{background:var(--text3)}
+.compare-col.wiki .compare-col-header{background:var(--amber-dim)}
+.compare-col.wiki .dot{background:var(--amber)}
+.compare-col.wiki .compare-col-header h3{color:var(--amber)}
+.compare-row-wrapper{display:contents}
+.compare-rows{background:var(--surface);border:1px solid var(--border)}
+.compare-rows .row{padding:.875rem 1.25rem;border-bottom:1px solid var(--border);font-size:.875rem;color:var(--text2);line-height:1.4;display:flex;align-items:flex-start;gap:.625rem}
+.compare-rows .row:last-child{border-bottom:none}
+.compare-rows .row .icon{flex-shrink:0;margin-top:1px;font-size:.8rem}
+.compare-col.rag .row .icon{color:var(--red)}
+.compare-col.wiki .row .icon{color:var(--green)}
+
+/* ── FILE TREE ── */
+.file-tree{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-family:'DM Mono',monospace;font-size:.8rem}
+.file-tree-header{background:var(--surface);padding:.625rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.file-tree-header span{color:var(--text3);font-size:.75rem}
+.tree-dot{width:10px;height:10px;border-radius:50%}
+.file-tree-body{padding:1rem 1.25rem;line-height:2}
+.tree-line{display:flex;align-items:center;gap:.5rem}
+.tree-indent{padding-left:1.25rem}
+.tree-indent-2{padding-left:2.5rem}
+.tree-dir{color:var(--blue)}
+.tree-file{color:var(--text2)}
+.tree-file.highlight{color:var(--amber);font-weight:500}
+.tree-comment{color:var(--text3);font-size:.75rem;margin-left:.5rem}
+
+/* ── ROLE CARDS ── */
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0}
+.role-card{border-radius:var(--radius);overflow:hidden}
+.role-card-header{padding:1.125rem 1.25rem;display:flex;align-items:center;gap:.875rem}
+.role-card.claude .role-card-header{background:var(--amber-dim)}
+.role-card.cursor .role-card-header{background:var(--blue-dim)}
+.role-icon{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.role-card.claude .role-icon{background:var(--amber);color:#0f1117}
+.role-card.cursor .role-icon{background:var(--blue);color:#0f1117}
+.role-card-header h3{font-size:1rem;font-weight:700}
+.role-card.claude .role-card-header h3{color:var(--amber)}
+.role-card.cursor .role-card-header h3{color:var(--blue)}
+.role-card-header .subtitle{font-size:.75rem;color:var(--text3)}
+.role-body{background:var(--surface);border:1px solid var(--border);border-top:none;padding:1.125rem}
+.role-item{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.5rem;font-size:.875rem;color:var(--text2)}
+.role-item:last-child{margin-bottom:0}
+.role-item .bullet{flex-shrink:0;margin-top:4px;width:6px;height:6px;border-radius:50%}
+.role-card.claude .bullet{background:var(--amber)}
+.role-card.cursor .bullet{background:var(--blue)}
+.wiki-bridge{background:var(--teal-dim);border:1px solid var(--teal);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin-top:1rem;display:flex;align-items:center;gap:1rem}
+.wiki-bridge-icon{font-size:1.5rem;flex-shrink:0}
+.wiki-bridge-text h4{font-size:.875rem;font-weight:700;color:var(--teal)}
+.wiki-bridge-text p{font-size:.8rem;color:var(--text2);margin-top:2px}
+
+/* ── SCENARIOS ── */
+.scenario-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{padding:.5rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:.875rem;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s}
+.tab-btn.active{background:var(--amber-dim);border-color:var(--amber);color:var(--amber)}
+.tab-btn:hover:not(.active){border-color:var(--border2);background:var(--surface2)}
+.scenario-panel{display:none}
+.scenario-panel.active{display:block}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:1.25rem;position:relative}
+.step::after{content:'';position:absolute;left:16px;top:40px;width:1px;height:calc(100% - 20px);background:var(--border2)}
+.step:last-child::after{display:none}
+.step-num{width:33px;height:33px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;font-family:'DM Mono',monospace;color:var(--amber);flex-shrink:0;background:var(--bg);position:relative;z-index:1}
+.step-content{flex:1;padding-bottom:1.75rem}
+.step-content h4{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.step-content p{font-size:.875rem;color:var(--text2);margin-bottom:.75rem;line-height:1.6}
+.step-who{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:.625rem}
+.step-who.claude{background:var(--amber-dim);color:var(--amber)}
+.step-who.cursor{background:var(--blue-dim);color:var(--blue)}
+.step-result{display:flex;align-items:flex-start;gap:.625rem;background:var(--teal-dim);border:1px solid var(--teal);border-radius:var(--radius-sm);padding:.75rem 1rem;margin-top:.75rem}
+.step-result p{font-size:.8rem;color:var(--teal);font-weight:500}
+
+/* ── CODE BLOCK ── */
+.code-block{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin:.875rem 0;font-family:'DM Mono',monospace}
+.code-header{background:var(--surface);padding:.5rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.code-header span{font-size:.75rem;color:var(--text3)}
+.code-copy{background:none;border:1px solid var(--border);padding:3px 8px;border-radius:4px;font-size:.7rem;color:var(--text3);cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s}
+.code-copy:hover{border-color:var(--amber);color:var(--amber)}
+.code-body{padding:1rem 1.25rem;font-size:.8rem;line-height:1.7;overflow-x:auto;color:var(--text2)}
+.code-body .kw{color:var(--amber)}
+.code-body .str{color:var(--green)}
+.code-body .comment{color:var(--text3)}
+.code-body .tag{color:var(--teal)}
+
+/* ── FLOW DIAGRAM ── */
+.flow-diagram{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:1.5rem 0;overflow-x:auto}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.flow-node{background:var(--surface);border:1px solid var(--border2);padding:.75rem 1.25rem;border-radius:var(--radius-sm);font-size:.875rem;text-align:center;min-width:130px}
+.flow-node.amber{background:var(--amber-dim);border-color:var(--amber);color:var(--amber)}
+.flow-node.blue{background:var(--blue-dim);border-color:var(--blue);color:var(--blue)}
+.flow-node.teal{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+.flow-node-label{font-size:.7rem;color:var(--text3);margin-top:3px}
+.flow-conn{color:var(--text3);padding:0 .5rem;font-size:1.25rem}
+.flow-center{text-align:center;margin:1.5rem 0}
+.flow-center .wiki-node{display:inline-block;background:var(--teal-dim);border:2px solid var(--teal);border-radius:var(--radius-sm);padding:.75rem 2rem;font-size:.9rem;font-weight:700;color:var(--teal)}
+.flow-down{text-align:center;font-size:1.5rem;color:var(--text3);margin:.5rem 0}
+.flow-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.flow-split-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.875rem 1rem;text-align:center;font-size:.875rem;color:var(--text2)}
+
+/* ── TOOLS TABLE ── */
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;margin:1.5rem 0}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.125rem}
+.tool-card-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem}
+.tool-badge{font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:20px;font-family:'DM Mono',monospace}
+.tool-badge.amber{background:var(--amber-dim);color:var(--amber)}
+.tool-badge.blue{background:var(--blue-dim);color:var(--blue)}
+.tool-badge.teal{background:var(--teal-dim);color:var(--teal)}
+.tool-badge.gray{background:var(--surface2);color:var(--text3)}
+.repo-badge{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:auto}
+.repo-yes{background:#1a3d1f;color:var(--green)}
+.repo-no{background:#3d1a1a;color:var(--red)}
+.tool-card h4{font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.tool-card p{font-size:.8rem;color:var(--text2);line-height:1.5}
+
+/* ── WARNINGS ── */
+.warn-cards{display:grid;gap:1rem;margin:1.5rem 0}
+.warn-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.125rem 1.25rem;border-left:3px solid}
+.warn-card.yellow{border-left-color:var(--amber)}
+.warn-card.red{border-left-color:var(--red)}
+.warn-card.blue{border-left-color:var(--blue)}
+.warn-card h4{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.375rem;display:flex;align-items:center;gap:.5rem}
+.warn-card p{font-size:.875rem;color:var(--text2);line-height:1.5}
+.warn-fix{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:.5rem .875rem;margin-top:.625rem;font-size:.8rem;color:var(--text2);font-family:'DM Mono',monospace}
+
+/* ── SUMMARY ── */
+.summary-card{background:linear-gradient(135deg,var(--amber-dim),var(--teal-dim));border:1px solid var(--amber);border-radius:var(--radius);padding:2rem;text-align:center;margin:1.5rem 0}
+.summary-card blockquote{font-size:1.05rem;font-weight:600;color:var(--text);line-height:1.6;font-style:italic}
+.summary-card blockquote em{color:var(--amber);font-style:normal}
+.summary-card blockquote em.blue{color:var(--blue)}
+.summary-card blockquote em.teal{color:var(--teal)}
+.summary-growth{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.growth-item{background:rgba(0,0,0,.3);border-radius:var(--radius-sm);padding:1rem;text-align:center}
+.growth-item .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--amber)}
+.growth-item p{font-size:.8rem;color:var(--text2);margin-top:.25rem}
+
+/* ── REFS ── */
+.refs{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.ref-link{display:flex;align-items:center;gap:.375rem;background:var(--surface);border:1px solid var(--border);padding:.375rem .875rem;border-radius:20px;font-size:.8rem;color:var(--text2);text-decoration:none;transition:all .2s}
+.ref-link:hover{border-color:var(--amber);color:var(--amber)}
+.ref-link span{font-size:.7rem}
+
+/* ── MOBILE TOPBAR ── */
+.mobile-topbar{display:none;position:fixed;top:0;left:0;right:0;height:52px;background:var(--bg2);border-bottom:1px solid var(--border);z-index:200;align-items:center;padding:0 1rem;gap:.75rem}
+.mobile-topbar .m-logo{font-size:.875rem;font-weight:700;color:var(--text);flex:1}
+.mobile-topbar .m-logo span{color:var(--amber)}
+.hamburger{background:none;border:1px solid var(--border2);width:36px;height:36px;border-radius:var(--radius-sm);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.hamburger span{display:block;width:16px;height:1.5px;background:var(--text2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:149}
+.sidebar-overlay.show{display:block}
+
+/* ── TABLET (≤900px) ── */
+@media(max-width:900px){
+  .mobile-topbar{display:flex}
+  .sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;transform:translateX(-100%);transition:transform .28s ease;z-index:150;padding-bottom:2rem;padding-top:52px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding-top:52px}
+  .hero{padding:2rem 1.25rem 1.75rem}
+  .hero h1{font-size:1.75rem}
+  section{padding:2rem 1.25rem}
+  .compare-grid,.role-cards,.tools-grid,.problem-list{grid-template-columns:1fr}
+  .flow-node{min-width:100px;font-size:.8rem}
+  .flow-split{grid-template-columns:1fr 1fr}
+}
+
+/* ── MOBILE (≤600px) ── */
+@media(max-width:600px){
+  .hero{padding:1.5rem 1rem}
+  .hero h1{font-size:1.4rem;line-height:1.3}
+  .hero p{font-size:.9rem}
+  .hero-meta{gap:.875rem}
+  .hero-meta-item{font-size:.75rem}
+  section{padding:1.5rem 1rem}
+  .section-header{flex-direction:column;gap:.5rem}
+  .section-header-text h2{font-size:1.2rem}
+  .compare-grid,.role-cards,.tools-grid,.problem-list,.summary-growth{grid-template-columns:1fr}
+  .problem-flow{gap:.375rem;flex-wrap:wrap}
+  .flow-step,.flow-end{font-size:.8rem;padding:.5rem .75rem}
+  .flow-arrow{padding:0 .25rem}
+  .flow-diagram{padding:1.25rem .875rem}
+  .flow-row{flex-direction:column;align-items:center;gap:.5rem}
+  .flow-conn{transform:rotate(90deg);display:inline-block}
+  .flow-split{grid-template-columns:1fr}
+  .scenario-tabs{gap:.375rem}
+  .tab-btn{font-size:.8rem;padding:.4rem .75rem}
+  .code-body{font-size:.75rem;line-height:1.6}
+  .code-block{overflow-x:auto}
+  .summary-card{padding:1.25rem 1rem}
+  .summary-card blockquote{font-size:.9rem}
+  .summary-growth{grid-template-columns:repeat(3,1fr)}
+  .growth-item .num{font-size:1.5rem}
+  .wiki-bridge{flex-direction:column;gap:.625rem;text-align:center}
+  .lesson-progress{flex-wrap:wrap;gap:.5rem}
+  .ref-link{font-size:.75rem;padding:.3rem .75rem}
+  .step-who{font-size:.7rem}
+  .step-content h4{font-size:.875rem}
+  .warn-fix{font-size:.75rem;word-break:break-word}
+  .file-tree-body{font-size:.75rem;padding:.875rem 1rem}
+  .role-cards{gap:1rem}
+  .compare-grid{gap:1rem}
+}
+
+/* ── SMALL MOBILE (≤380px) ── */
+@media(max-width:380px){
+  .hero h1{font-size:1.2rem}
+  section{padding:1.25rem .875rem}
+  .tab-btn{font-size:.75rem;padding:.35rem .625rem}
+  .summary-growth{grid-template-columns:1fr}
+}
+
+/* ── UTIL ── */
+.prose{font-size:.9375rem;color:var(--text2);line-height:1.75;margin-bottom:1rem}
+.prose strong{color:var(--text);font-weight:600}
+.prose em{color:var(--amber);font-style:normal}
+.tag-inline{display:inline-block;background:var(--surface);border:1px solid var(--border);padding:1px 8px;border-radius:4px;font-family:'DM Mono',monospace;font-size:.8rem;color:var(--teal)}
+.divider{height:1px;background:var(--border);margin:1.75rem 0}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- MOBILE TOPBAR -->
+<div class="mobile-topbar">
+  <div class="m-logo">LLM Wiki <span>Dev Guide</span></div>
+  <button class="hamburger" id="ham" onclick="toggleNav()" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+<div class="sidebar-overlay" id="overlay" onclick="closeNav()"></div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="badge">📖 บทเรียน</div>
+    <h1>LLM Wiki<br>Dev Guide</h1>
+    <p>โดย Andrej Karpathy</p>
+  </div>
+  <div class="chapter-nav">
+    <div class="chapter-nav-label">เนื้อหา</div>
+    <a class="nav-item active" href="#s1" onclick="setActive(this)">
+      <span class="nav-num">01</span>
+      <span class="nav-text">ปัญหาที่เกิดขึ้น</span>
+    </a>
+    <a class="nav-item" href="#s2" onclick="setActive(this)">
+      <span class="nav-num">02</span>
+      <span class="nav-text">LLM Wiki คืออะไร?</span>
+    </a>
+    <a class="nav-item" href="#s3" onclick="setActive(this)">
+      <span class="nav-num">03</span>
+      <span class="nav-text">โครงสร้าง Wiki</span>
+    </a>
+    <a class="nav-item" href="#s4" onclick="setActive(this)">
+      <span class="nav-num">04</span>
+      <span class="nav-text">Claude vs Cursor</span>
+    </a>
+    <a class="nav-item" href="#s5" onclick="setActive(this)">
+      <span class="nav-num">05</span>
+      <span class="nav-text">ตัวอย่างจริง</span>
+    </a>
+    <a class="nav-item" href="#s6" onclick="setActive(this)">
+      <span class="nav-num">06</span>
+      <span class="nav-text">การตั้งค่า</span>
+    </a>
+    <a class="nav-item" href="#s7" onclick="setActive(this)">
+      <span class="nav-num">07</span>
+      <span class="nav-text">Flow ภาพรวม</span>
+    </a>
+    <a class="nav-item" href="#s8" onclick="setActive(this)">
+      <span class="nav-num">08</span>
+      <span class="nav-text">สิ่งที่ต้องระวัง</span>
+    </a>
+    <a class="nav-item" href="#s9" onclick="setActive(this)">
+      <span class="nav-num">09</span>
+      <span class="nav-text">เปรียบเทียบ Tools</span>
+    </a>
+    <a class="nav-item" href="#s10" onclick="setActive(this)">
+      <span class="nav-num">10</span>
+      <span class="nav-text">สรุป</span>
+    </a>
+  </div>
+  <div class="sidebar-footer">
+    <p>อ้างอิง: <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">Karpathy's LLM Wiki</a><br>สรุปจากบทสนทนากับ Claude · พฤษภาคม 2026</p>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="content-inner">
+  <div class="kicker">🧠 Dev AI Workflow</div>
+  <h1>LLM Wiki — <span>ฐานความรู้ที่</span><br>มีชีวิตสำหรับนักพัฒนา</h1>
+  <p>แนวคิดในการให้ AI เป็นผู้เขียนและดูแล documentation แทนคุณ เพื่อให้ทีมทำงานได้เร็วขึ้น และความรู้สะสมไม่หายไป</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">📚 <span>10 บท</span></div>
+    <div class="hero-meta-item">⏱ <span>อ่าน ~15 นาที</span></div>
+    <div class="hero-meta-item">🛠 <span>Cursor + Claude + Obsidian</span></div>
+  </div>
+  <div class="lesson-progress">
+    <span class="lesson-progress-label">ความคืบหน้า</span>
+    <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lp-fill"></div></div>
+    <span class="lesson-progress-pct" id="lp-pct">0%</span>
+  </div>
+  </div><!-- /content-inner -->
+</div>
+
+<!-- S1: ปัญหา -->
+<section id="s1">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 01</span>
+    <div class="section-header-text">
+      <h2>ปัญหาที่เกิดขึ้นก่อนจะมี LLM Wiki</h2>
+      <p>ทำไมการใช้ AI แบบเดิมถึงไม่พอ?</p>
+    </div>
+  </div>
+
+  <p class="prose">เวลาคนทั่วไปใช้ AI ช่วย Dev มักเป็นแบบนี้ — ทุกครั้งที่ถาม AI ต้องเริ่มต้นใหม่จากศูนย์ ไม่มีอะไรสะสม:</p>
+
+  <div class="problem-flow">
+    <div class="flow-step">คุณถามคำถาม</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">AI คิดคำตอบใหม่ทุกครั้ง</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">ได้คำตอบ</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-end">จบ — ไม่มีอะไรเหลือ</div>
+  </div>
+
+  <p class="prose" style="margin-top:1.25rem">AI ไม่รู้ว่าโปรเจคคุณเป็นยังไง เคยตัดสินใจอะไรไปแล้ว หรือทีมใช้ pattern แบบไหน ผลลัพธ์ที่ตามมา:</p>
+
+  <div class="problem-list">
+    <div class="problem-item"><p>🔁 ต้องถาม AI เรื่องเดิมซ้ำหลายรอบ เพราะไม่มีอะไรจำ</p></div>
+    <div class="problem-item"><p>🔀 AI แนะนำ pattern ที่ขัดกับสิ่งที่ทีมทำอยู่</p></div>
+    <div class="problem-item"><p>❌ Cursor/Copilot เขียนโค้ดผิดทิศเพราะไม่รู้ context</p></div>
+    <div class="problem-item"><p>👋 ความรู้ของทีมหายไปพร้อมกับคนที่ลาออก</p></div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S2: LLM Wiki คืออะไร -->
+<section id="s2">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 02</span>
+    <div class="section-header-text">
+      <h2>LLM Wiki คืออะไร?</h2>
+      <p>แนวคิดจาก Andrej Karpathy — ฐานความรู้ที่ AI ดูแลให้เอง</p>
+    </div>
+  </div>
+
+  <p class="prose">LLM Wiki คือ <strong>แนวคิดในการสร้าง "ฐานความรู้ที่มีชีวิต"</strong> โดยให้ AI เป็นคนเขียนและดูแลแทนคุณ แทนที่จะถาม AI แล้วจบ — ให้ AI <em>เขียนความรู้นั้นลง wiki</em> แล้วสะสมไปเรื่อยๆ</p>
+
+  <div class="compare-grid">
+    <div class="compare-col rag">
+      <div class="compare-col-header">
+        <div class="dot"></div>
+        <h3 style="color:var(--text2)">วิธีทั่วไป (RAG)</h3>
+      </div>
+      <div class="compare-rows">
+        <div class="row"><span class="icon">✗</span>ถามทุกครั้ง AI ต้องคิดใหม่ ไม่มีอะไรสะสม</div>
+        <div class="row"><span class="icon">✗</span>ไม่มีการ cross-reference ข้ามหัวข้อ</div>
+        <div class="row"><span class="icon">✗</span>ความขัดแย้งในข้อมูลไม่ถูก flag</div>
+        <div class="row"><span class="icon">✗</span>เริ่มต้นใหม่ทุก session</div>
+        <div class="row"><span class="icon">✗</span>คุณต้องเขียน documentation เอง</div>
+      </div>
+    </div>
+    <div class="compare-col wiki">
+      <div class="compare-col-header">
+        <div class="dot"></div>
+        <h3>LLM Wiki ✨</h3>
+      </div>
+      <div class="compare-rows">
+        <div class="row"><span class="icon" style="color:var(--green)">✓</span>ความรู้สะสมอยู่ใน wiki ถาวร ยิ่งใช้ยิ่งฉลาด</div>
+        <div class="row"><span class="icon" style="color:var(--green)">✓</span>wiki เชื่อมโยงข้อมูลข้ามหัวข้อได้</div>
+        <div class="row"><span class="icon" style="color:var(--green)">✓</span>AI จะ flag เมื่อพบข้อมูลใหม่ที่ขัดกับเก่า</div>
+        <div class="row"><span class="icon" style="color:var(--green)">✓</span>ทุก session ต่อยอดจากของเดิม</div>
+        <div class="row"><span class="icon" style="color:var(--green)">✓</span>AI เขียนและ maintain ให้ทั้งหมด</div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S3: โครงสร้าง -->
+<section id="s3">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 03</span>
+    <div class="section-header-text">
+      <h2>โครงสร้างของ LLM Wiki</h2>
+      <p>แค่ markdown files ใน repo — ไม่ต้องติดตั้งอะไรเพิ่ม</p>
+    </div>
+  </div>
+
+  <p class="prose">Wiki เก็บเป็น <em>markdown files</em> ใน repo ปกติ ไม่มี tool พิเศษ ใครก็อ่านได้ และ AI ทุกตัวก็อ่านได้เช่นกัน:</p>
+
+  <div class="file-tree">
+    <div class="file-tree-header">
+      <div class="tree-dot" style="background:#ff5f57"></div>
+      <div class="tree-dot" style="background:#febc2e"></div>
+      <div class="tree-dot" style="background:#28c840"></div>
+      <span>your-project/</span>
+    </div>
+    <div class="file-tree-body">
+      <div class="tree-line"><span class="tree-dir">📁 src/</span><span class="tree-comment">← โค้ดปกติ</span></div>
+      <div class="tree-line" style="margin-top:.5rem"><span class="tree-dir">📁 .wiki/</span><span class="tree-comment" style="color:var(--amber)">← LLM Wiki อยู่ที่นี่ ✨</span></div>
+      <div class="tree-indent">
+        <div class="tree-line"><span class="tree-file highlight">📄 architecture.md</span><span class="tree-comment">← ภาพรวมระบบ, เหตุผล</span></div>
+        <div class="tree-line"><span class="tree-dir">📁 decisions/</span><span class="tree-comment">← ADR — ทำไมถึงตัดสินใจแบบนี้</span></div>
+        <div class="tree-indent-2">
+          <div class="tree-line"><span class="tree-file">📄 2026-05-14-api-pattern.md</span></div>
+        </div>
+        <div class="tree-line"><span class="tree-dir">📁 modules/</span><span class="tree-comment">← แต่ละ feature</span></div>
+        <div class="tree-indent-2">
+          <div class="tree-line"><span class="tree-file">📄 booking.md</span></div>
+          <div class="tree-line"><span class="tree-file">📄 auth.md</span></div>
+        </div>
+        <div class="tree-line"><span class="tree-file highlight">📄 runbooks.md</span><span class="tree-comment">← วิธีแก้ปัญหาที่เจอบ่อย</span></div>
+        <div class="tree-line"><span class="tree-file">📄 glossary.md</span><span class="tree-comment">← คำศัพท์เฉพาะโปรเจค</span></div>
+        <div class="tree-line"><span class="tree-file">📄 CHANGELOG.md</span><span class="tree-comment">← สรุปรายสัปดาห์</span></div>
+      </div>
+      <div class="tree-line" style="margin-top:.5rem"><span class="tree-file highlight">📄 CLAUDE.md</span><span class="tree-comment">← คำสั่งให้ Claude Code</span></div>
+      <div class="tree-line"><span class="tree-file highlight">📄 .cursorrules</span><span class="tree-comment">← คำสั่งเดียวกันสำหรับ Cursor</span></div>
+    </div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S4: Claude vs Cursor -->
+<section id="s4">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 04</span>
+    <div class="section-header-text">
+      <h2>หลักการทำงาน: Claude vs Cursor</h2>
+      <p>แบ่งหน้าที่ให้ชัดเจน — นี่คือหัวใจของระบบ</p>
+    </div>
+  </div>
+
+  <div class="role-cards">
+    <div class="role-card claude">
+      <div class="role-card-header">
+        <div class="role-icon">🧠</div>
+        <div>
+          <h3>Claude</h3>
+          <div class="subtitle">นักวิจัย + สถาปนิก</div>
+        </div>
+      </div>
+      <div class="role-body">
+        <div class="role-item"><div class="bullet"></div><span>หาความรู้ใหม่จาก docs/articles</span></div>
+        <div class="role-item"><div class="bullet"></div><span>ตัดสินใจ approach ที่เหมาะสม</span></div>
+        <div class="role-item"><div class="bullet"></div><span>เขียน spec และ context ให้ชัดเจน</span></div>
+        <div class="role-item"><div class="bullet"></div><span>Synthesize ความรู้จากหลายแหล่ง</span></div>
+        <div class="role-item"><div class="bullet"></div><span>Flag ความขัดแย้งในข้อมูล</span></div>
+        <div class="role-item"><div class="bullet"></div><span>เก็บผลลัพธ์เป็น <span class="tag-inline">.md</span> ใน wiki</span></div>
+      </div>
+    </div>
+    <div class="role-card cursor">
+      <div class="role-card-header">
+        <div class="role-icon">⚒️</div>
+        <div>
+          <h3>Cursor</h3>
+          <div class="subtitle">ช่างก่อสร้าง</div>
+        </div>
+      </div>
+      <div class="role-body">
+        <div class="role-item"><div class="bullet"></div><span>รับ spec ที่ชัดเจนจาก wiki</span></div>
+        <div class="role-item"><div class="bullet"></div><span>เขียนโค้ดตาม spec ที่เตรียมไว้</span></div>
+        <div class="role-item"><div class="bullet"></div><span>อ่าน codebase ได้โดยตรง</span></div>
+        <div class="role-item"><div class="bullet"></div><span>บันทึกสิ่งที่ทำลงใน wiki</span></div>
+        <div class="role-item"><div class="bullet"></div><span>ไม่ต้องคิด approach เอง</span></div>
+        <div class="role-item"><div class="bullet"></div><span>โอกาสผิดพลาดน้อยลงมาก</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wiki-bridge">
+    <div class="wiki-bridge-icon">🔗</div>
+    <div class="wiki-bridge-text">
+      <h4>.wiki/ คือสะพานเชื่อมทั้งสอง</h4>
+      <p>Claude เขียน spec เข้า wiki → Cursor อ่าน spec จาก wiki → ทั้งคู่ทำงานร่วมกันได้โดยไม่ต้องเดาใจกัน</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="prose"><strong>ทำไมต้องแบ่งแบบนี้?</strong> ถ้าให้ Cursor ทั้ง research + implement ในขั้นตอนเดียว มักจะเลือก pattern ที่ไม่ตรงกับทีม, hallucinate API ที่ไม่มีจริง, หรือขัดกับ decision ที่เคยตัดสินใจไว้แล้ว การให้ Claude เตรียม spec ก่อนแก้ปัญหานี้ได้ทั้งหมด</p>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S5: ตัวอย่าง -->
+<section id="s5">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 05</span>
+    <div class="section-header-text">
+      <h2>ตัวอย่างการทำงานจริง</h2>
+      <p>โปรเจค apptook — WordPress Extension สำหรับจอง appointment</p>
+    </div>
+  </div>
+
+  <div class="scenario-tabs">
+    <button class="tab-btn active" onclick="showTab('scA',this)">📌 Scenario A: เพิ่ม Feature</button>
+    <button class="tab-btn" onclick="showTab('scB',this)">🐛 Scenario B: Fix Bug</button>
+    <button class="tab-btn" onclick="showTab('scC',this)">📰 Scenario C: อ่านบทความใหม่</button>
+  </div>
+
+  <!-- SCENARIO A -->
+  <div class="scenario-panel active" id="scA">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-who claude">🧠 Claude</span>
+          <h4>Research และเขียน Spec ก่อน</h4>
+          <p>บอก Claude ว่าต้องการอะไร แล้วให้สรุปออกมาเป็น spec พร้อม edge cases</p>
+          <div class="code-block">
+            <div class="code-header"><span>prompt ใน Claude.ai</span></div>
+            <div class="code-body">อยากเพิ่ม shortcode [apptook_booking] ใน WordPress<br>ให้ user จอง appointment ได้ ควรออกแบบยังไง?<br>ตอบเป็น spec พร้อม edge cases แล้วสรุปเป็น markdown</div>
+          </div>
+          <p>Claude จะตอบกลับมาเป็น spec ครบถ้วน รวมถึง edge cases ที่ต้องระวัง เช่น double booking, timezone, multisite</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-who claude">🧠 Claude → .wiki/</span>
+          <h4>บันทึก Spec ลง Wiki</h4>
+          <p>Save ผลลัพธ์จาก Claude เป็นไฟล์ <span class="tag-inline">.wiki/modules/booking.md</span> แล้ว commit</p>
+          <div class="step-result"><p>✅ ทีมทุกคนเห็น spec เดียวกัน และ AI ทุกตัวสามารถอ่านได้</p></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <span class="step-who cursor">⚒️ Cursor</span>
+          <h4>Implement ตาม Spec</h4>
+          <p>บอก Cursor ให้อ่าน spec แล้ว implement ตามนั้น — ไม่ต้องเดาเอง</p>
+          <div class="code-block">
+            <div class="code-header"><span>prompt ใน Cursor</span></div>
+            <div class="code-body">อ่าน .wiki/modules/booking.md<br>แล้ว implement ตาม spec นั้น<br>สร้าง includes/class-apptook-booking.php</div>
+          </div>
+          <div class="step-result"><p>✅ Cursor เขียนโค้ดตาม spec ที่เตรียมไว้ โอกาสผิดพลาดน้อยกว่ามาก</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO B -->
+  <div class="scenario-panel" id="scB">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-who cursor">⚒️ Cursor</span>
+          <h4>Fix Bug ปกติ</h4>
+          <p>Booking form ส่งข้อมูลไม่ได้บน WordPress Multisite — fix โค้ดใน Cursor ตามปกติ จากนั้นบอกให้บันทึกวิธีแก้</p>
+          <div class="code-block">
+            <div class="code-header"><span>prompt ใน Cursor</span></div>
+            <div class="code-body">bug นี้ fix แล้ว<br>append วิธีแก้ไปใน .wiki/runbooks.md ด้วย</div>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-who cursor">⚒️ Cursor → .wiki/</span>
+          <h4>Cursor เพิ่มลงใน Runbooks อัตโนมัติ</h4>
+          <div class="code-block">
+            <div class="code-header"><span>.wiki/runbooks.md</span></div>
+            <div class="code-body"><span class="kw">## [2026-05-14] Booking shortcode ไม่ทำงานบน Multisite</span><br><br><span class="str">อาการ:</span> form submit แล้วได้ -1 response<br><span class="str">สาเหตุ:</span> wp_create_nonce() ใช้ blog ID ผิด<br><span class="str">วิธีแก้:</span> เพิ่ม switch_to_blog(get_main_site_id())<br><span class="str">ไฟล์:</span> includes/class-apptook-booking.php:142</div>
+          </div>
+          <div class="step-result"><p>✅ ครั้งหน้าทีมเจอ bug เดิม — ค้นหาใน runbooks ได้ทันที ไม่ต้อง debug ซ้ำ</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO C -->
+  <div class="scenario-panel" id="scC">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-who claude">🧠 Claude</span>
+          <h4>Paste Wiki + บทความ ให้ Claude วิเคราะห์</h4>
+          <p>อ่านเจอว่า WordPress REST API ดีกว่า admin-ajax.php เปิด Claude.ai แล้ว paste ทั้งสองอย่าง</p>
+          <div class="code-block">
+            <div class="code-header"><span>prompt ใน Claude.ai</span></div>
+            <div class="code-body">นี่คือ .wiki/architecture.md ที่มีอยู่ตอนนี้:<br>[paste เนื้อหา]<br><br>และนี่คือบทความที่อ่านมา:<br>[paste บทความ]<br><br>integrate ความรู้นี้เข้า wiki —<br>flag ถ้ามีอะไรขัดแย้งกับ architecture ปัจจุบัน</div>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-who claude">🧠 Claude วิเคราะห์</span>
+          <h4>Claude Flag ความขัดแย้ง</h4>
+          <div class="code-block">
+            <div class="code-header"><span>Claude ตอบกลับ</span></div>
+            <div class="code-body"><span class="kw">## สิ่งที่ควร update ใน architecture.md</span><br><br>เพิ่ม section: REST API Endpoints<br>แนะนำใช้ register_rest_route() แทน admin-ajax.php<br><br><span class="tag">⚠️ CONFLICT พบกับสิ่งที่ทำอยู่:</span><br>booking module ใช้ admin-ajax.php ซึ่งขัดกับ pattern นี้<br>→ ทีมควรตัดสินใจว่าจะ migrate หรือคงไว้</div>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <span class="step-who claude">💾 → .wiki/ → Git</span>
+          <h4>Copy → วางใน Wiki → Commit</h4>
+          <p>Copy ผลลัพธ์จาก Claude → วางใน Obsidian หรือ editor → Commit</p>
+          <div class="step-result"><p>✅ wiki สะท้อนความรู้ใหม่ และทีมเห็น decision ที่ต้องคุยกัน</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S6: Setup -->
+<section id="s6">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 06</span>
+    <div class="section-header-text">
+      <h2>การตั้งค่าครั้งแรก</h2>
+      <p>ทำครั้งเดียว ใช้ได้ตลอด</p>
+    </div>
+  </div>
+
+  <p class="prose">ไฟล์ <span class="tag-inline">CLAUDE.md</span> และ <span class="tag-inline">.cursorrules</span> คือ "คู่มือ" ที่บอก AI ว่าต้องทำอะไรในทุก session อัตโนมัติ:</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span>CLAUDE.md (ตัวอย่างสำหรับ apptook)</span>
+      <button class="code-copy" onclick="copyCode(this)">copy</button>
+    </div>
+    <div class="code-body">
+<span class="kw"># Project: apptook</span><br><br><span class="kw">## Wiki Maintenance Rules</span><br><span class="comment">เมื่อแก้ logic สำคัญ → update .wiki/modules/&lt;ชื่อ module&gt;.md</span><br><span class="comment">เมื่อตัดสินใจเรื่อง architecture → สร้าง .wiki/decisions/YYYY-MM-DD-&lt;topic&gt;.md</span><br><span class="comment">เมื่อแก้ bug ยากๆ → append วิธีแก้ไปใน .wiki/runbooks.md</span><br><span class="comment">เมื่อมี PR ถูก merge → ตรวจว่า wiki page ไหนต้อง update บ้าง</span><br><br><span class="kw">## Tech Stack</span><br><span class="str">- WordPress 6.x Extension (PHP 8.x)</span><br><span class="str">- เก็บ DB ด้วย Custom Post Types</span><br><br><span class="kw">## Conventions</span><br><span class="str">- function prefix: apptook_</span><br><span class="str">- class prefix: Apptook_</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="prose"><strong>เริ่ม Wiki ครั้งแรก</strong> — พิมพ์คำสั่งนี้ใน Claude Code หรือ Cursor แล้วให้มัน generate wiki จาก codebase ที่มีอยู่:</p>
+
+  <div class="code-block">
+    <div class="code-header"><span>คำสั่ง generate wiki ครั้งแรก</span></div>
+    <div class="code-body">อ่าน codebase ทั้งหมดแล้วสร้าง wiki เริ่มต้นใน .wiki/<br>ครอบคลุม: architecture ภาพรวม, modules หลัก, patterns ที่ใช้</div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S7: Flow -->
+<section id="s7">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 07</span>
+    <div class="section-header-text">
+      <h2>Flow ทั้งหมดในภาพเดียว</h2>
+      <p>วิธีที่ทุก tool ทำงานร่วมกัน</p>
+    </div>
+  </div>
+
+  <div class="flow-diagram">
+    <div style="text-align:center;font-size:.75rem;color:var(--text3);margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:.1em">Daily Dev Workflow</div>
+    <div class="flow-row">
+      <div class="flow-node amber">
+        <div>Claude.ai</div>
+        <div class="flow-node-label">Research & Synthesize</div>
+      </div>
+      <div class="flow-conn">→</div>
+      <div class="flow-node blue">
+        <div>Cursor / Claude Code</div>
+        <div class="flow-node-label">เขียน & แก้โค้ด</div>
+      </div>
+      <div class="flow-conn">→</div>
+      <div class="flow-node teal">
+        <div>Obsidian</div>
+        <div class="flow-node-label">ทีมอ่าน & Onboard</div>
+      </div>
+    </div>
+    <div class="flow-down">↓ ↓ ↓</div>
+    <div class="flow-center">
+      <div class="wiki-node">📁 .wiki/ ใน repo<br><span style="font-size:.75rem;font-weight:400;opacity:.8">Markdown files · Git-versioned · Single Source of Truth</span></div>
+    </div>
+    <div class="flow-down">↓</div>
+    <div class="flow-split">
+      <div class="flow-split-item">👥 ทุกคนในทีม<br><span style="color:var(--text3);font-size:.8rem">อ่านได้ผ่าน Obsidian</span></div>
+      <div class="flow-split-item">🤖 AI ทุกตัว<br><span style="color:var(--text3);font-size:.8rem">อ่าน context ได้ทันที</span></div>
+    </div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S8: ข้อควรระวัง -->
+<section id="s8">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 08</span>
+    <div class="section-header-text">
+      <h2>สิ่งที่ต้องระวัง</h2>
+      <p>3 กับดักที่พบบ่อย และวิธีแก้</p>
+    </div>
+  </div>
+
+  <div class="warn-cards">
+    <div class="warn-card yellow">
+      <h4>⚠️ Wiki Drift</h4>
+      <p>ถ้า commit โค้ดโดยไม่ update wiki ทีมจะเลิกเชื่อถือ wiki — เป็นปัญหาที่พบบ่อยที่สุด</p>
+      <div class="warn-fix">แก้: ใส่ใน PR checklist → "wiki อัพเดทแล้ว?" ก่อน merge ทุกครั้ง</div>
+    </div>
+    <div class="warn-card red">
+      <h4>📚 Over-documenting</h4>
+      <p>อย่าพยายามทำทุกอย่างพร้อมกัน จะเหนื่อยและเลิกทำ</p>
+      <div class="warn-fix">แก้: เริ่มจากแค่ 2 ไฟล์ — architecture.md + runbooks.md แล้วขยายเมื่อต้องการ</div>
+    </div>
+    <div class="warn-card blue">
+      <h4>🔍 Context Window</h4>
+      <p>Claude.ai ไม่ได้อ่าน repo โดยตรง ต้อง paste เนื้อหา wiki เข้ามาเอง</p>
+      <div class="warn-fix">แก้: ถ้าต้องการให้ AI เข้าถึง repo โดยตรง → ใช้ Claude Code แทน claude.ai</div>
+    </div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S9: Tools -->
+<section id="s9">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 09</span>
+    <div class="section-header-text">
+      <h2>เปรียบเทียบ Tools</h2>
+      <p>แต่ละตัวเหมาะกับงานแบบไหน?</p>
+    </div>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card-top">
+        <span class="tool-badge amber">Claude.ai</span>
+        <span class="repo-badge repo-no">repo ✗</span>
+      </div>
+      <h4>Research & Synthesize</h4>
+      <p>หาความรู้ใหม่, integrate บทความ, ตัดสินใจ approach, เขียน spec ที่ชัดเจน (ต้อง paste เนื้อหาเข้ามาเอง)</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top">
+        <span class="tool-badge blue">Cursor</span>
+        <span class="repo-badge repo-yes">repo ✓</span>
+      </div>
+      <h4>Daily Coding</h4>
+      <p>เขียนโค้ด, แก้โค้ด, อ่าน codebase โดยตรง, อัพเดท wiki ระหว่าง coding ได้เลย</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top">
+        <span class="tool-badge amber">Claude Code</span>
+        <span class="repo-badge repo-yes">repo ✓</span>
+      </div>
+      <h4>Full LLM Wiki Pattern</h4>
+      <p>รวมข้อดีของทั้งสองตัว — เขียนโค้ดได้ + reasoning สูง เหมาะที่สุดสำหรับ pattern นี้</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top">
+        <span class="tool-badge teal">Obsidian</span>
+        <span class="repo-badge repo-yes">vault ✓</span>
+      </div>
+      <h4>Team Viewer</h4>
+      <p>อ่าน wiki ในแบบ visual พร้อม graph view, เหมาะสำหรับ onboarding คนใหม่และ team sync</p>
+    </div>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+<!-- S10: สรุป -->
+<section id="s10">
+  <div class="content-inner">
+  <div class="section-header">
+    <span class="section-number">บทที่ 10</span>
+    <div class="section-header-text">
+      <h2>สรุปในหนึ่งประโยค</h2>
+      <p>แก่นแท้ของ LLM Wiki</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <blockquote>
+      "<em>Claude</em> คือนักวิจัยที่เตรียม context ไว้ให้ —<br>
+      <em class="blue">Cursor</em> คือช่างที่รับ context นั้นไปสร้างของจริง —<br>
+      <em class="teal">.wiki/</em> คือสิ่งที่เชื่อมทั้งสองเข้าหากัน"
+    </blockquote>
+    <div class="summary-growth">
+      <div class="growth-item">
+        <div class="num">↑</div>
+        <p>ความเร็วของทีม ยิ่งใช้นาน wiki ยิ่งฉลาด</p>
+      </div>
+      <div class="growth-item">
+        <div class="num">↓</div>
+        <p>ข้อผิดพลาด เพราะ Cursor รับ spec ที่ชัดแล้ว</p>
+      </div>
+      <div class="growth-item">
+        <div class="num">∞</div>
+        <p>ความรู้สะสม ไม่หายไปกับคนที่ลาออก</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <p class="prose" style="font-size:.875rem;color:var(--text3)">อ้างอิง:</p>
+  <div class="refs">
+    <a class="ref-link" href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">📄 LLM Wiki by Karpathy <span>↗</span></a>
+    <a class="ref-link" href="https://eurekalabs.ai/" target="_blank">🎓 Eureka Labs <span>↗</span></a>
+    <a class="ref-link" href="https://github.com/666ghj/MiroFish" target="_blank">💻 MiroFish Example <span>↗</span></a>
+  </div>
+  </div><!-- /content-inner -->
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleNav(){
+  const s=document.querySelector('.sidebar');
+  const h=document.getElementById('ham');
+  const o=document.getElementById('overlay');
+  const open=s.classList.toggle('open');
+  h.classList.toggle('open',open);
+  o.classList.toggle('show',open);
+  document.body.style.overflow=open?'hidden':'';
+}
+function closeNav(){
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+function showTab(id,btn){
+  document.querySelectorAll('.scenario-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function setActive(el){
+  if(window.innerWidth<=900) closeNav();
+  setTimeout(()=>{
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    el.classList.add('active');
+  },100);
+}
+
+function copyCode(btn){
+  const code=btn.closest('.code-block').querySelector('.code-body').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    btn.textContent='copied!';
+    btn.style.color='var(--green)';
+    btn.style.borderColor='var(--green)';
+    setTimeout(()=>{btn.textContent='copy';btn.style.color='';btn.style.borderColor='';},1500);
+  });
+}
+
+// Progress bar + lesson progress
+const sections=document.querySelectorAll('section');
+const navItems=document.querySelectorAll('.nav-item');
+const bar=document.getElementById('progress-bar');
+const lpFill=document.getElementById('lp-fill');
+const lpPct=document.getElementById('lp-pct');
+
+function onScroll(){
+  const scrollTop=window.scrollY;
+  const docH=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=Math.min(100,Math.round((scrollTop/docH)*100));
+  bar.style.width=pct+'%';
+  lpFill.style.width=pct+'%';
+  lpPct.textContent=pct+'%';
+
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-80) current=s.id;
+  });
+  navItems.forEach(n=>{
+    n.classList.remove('active');
+    if(n.getAttribute('href')==='#'+current) n.classList.add('active');
+  });
+}
+
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+</script>
+</body>
+</html>
