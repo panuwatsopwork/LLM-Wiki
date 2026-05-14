@@ -129,6 +129,22 @@ section:last-of-type{border-bottom:none}
 .problem-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);padding:1rem 1.125rem;border-radius:var(--radius-sm)}
 .problem-item p{font-size:.875rem;color:var(--text2);line-height:1.5}
 
+/* ── RAG EXPLAINER ── */
+.rag-explainer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1.25rem 0 1.75rem}
+.rag-def{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.rag-def-left p{font-size:.875rem;color:var(--text2);margin-bottom:.875rem;line-height:1.6}
+.rag-label{display:inline-block;background:var(--blue-dim);color:var(--blue);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem}
+.rag-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.375rem;margin-bottom:.625rem}
+.rag-step{background:var(--bg);border:1px solid var(--border2);padding:.375rem .75rem;border-radius:var(--radius-sm);font-size:.75rem;color:var(--text2);font-family:'DM Mono',monospace}
+.rag-step.rag-reset{background:rgba(255,107,107,.1);border-color:var(--red);color:var(--red)}
+.rag-arr{color:var(--text3);font-size:.875rem}
+.rag-analogy{display:flex;flex-direction:column;gap:.75rem}
+.analogy-item{background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:.875rem;display:flex;gap:.875rem;align-items:flex-start}
+.analogy-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.analogy-title{font-size:.75rem;font-weight:700;color:var(--text3);margin-bottom:.25rem}
+.analogy-desc{font-size:.8rem;color:var(--text2);line-height:1.5}
+@media(max-width:700px){.rag-def{grid-template-columns:1fr}}
+
 /* ── COMPARISON TABLE ── */
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0}
 .compare-col{border-radius:var(--radius);overflow:hidden}
@@ -347,6 +363,25 @@ section:last-of-type{border-bottom:none}
   .summary-growth{grid-template-columns:1fr}
 }
 
+/* ── REF CARDS ── */
+.ref-cards{display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem}
+.ref-card{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.125rem;text-decoration:none;transition:all .2s;cursor:pointer}
+.ref-card:hover{border-color:var(--amber);background:var(--surface2)}
+.ref-card-yt:hover{border-color:#ff4444}
+.ref-card-icon{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.125rem;flex-shrink:0}
+.ref-icon-doc{background:rgba(74,158,255,.15);color:var(--blue)}
+.ref-icon-edu{background:rgba(245,166,35,.15);color:var(--amber)}
+.ref-icon-yt{background:rgba(255,68,68,.15);color:#ff4444;font-size:.875rem;font-weight:700}
+.ref-card-body{flex:1;min-width:0}
+.ref-card-type{font-size:.7rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.ref-card-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-card:hover .ref-card-title{color:var(--amber)}
+.ref-card-yt:hover .ref-card-title{color:#ff4444}
+.ref-card-sub{font-size:.775rem;color:var(--text2);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-card-arrow{font-size:.875rem;color:var(--text3);flex-shrink:0;transition:transform .2s}
+.ref-card:hover .ref-card-arrow{transform:translate(2px,-2px);color:var(--amber)}
+.ref-card-yt:hover .ref-card-arrow{color:#ff4444}
+
 /* ── UTIL ── */
 .prose{font-size:.9375rem;color:var(--text2);line-height:1.75;margin-bottom:1rem}
 .prose strong{color:var(--text);font-weight:600}
@@ -421,7 +456,7 @@ section:last-of-type{border-bottom:none}
     </a>
   </div>
   <div class="sidebar-footer">
-    <p>อ้างอิง: <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">Karpathy's LLM Wiki</a><br>สรุปจากบทสนทนากับ Claude · พฤษภาคม 2026</p>
+    <p>อ้างอิง: <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">Karpathy's LLM Wiki</a> · <a href="https://www.youtube.com/watch?v=egBoq66lCRc" target="_blank" style="color:#ff4444">▶ YT</a><br>สรุปจากบทสนทนากับ Claude · พฤษภาคม 2026</p>
   </div>
 </nav>
 
@@ -489,6 +524,39 @@ section:last-of-type{border-bottom:none}
     <div class="section-header-text">
       <h2>LLM Wiki คืออะไร?</h2>
       <p>แนวคิดจาก Andrej Karpathy — ฐานความรู้ที่ AI ดูแลให้เอง</p>
+    </div>
+  </div>
+
+
+  <div class="rag-explainer">
+    <div class="rag-def">
+      <div class="rag-def-left">
+        <span class="rag-label">RAG คืออะไร?</span>
+        <p>RAG ย่อมาจาก <strong>Retrieval-Augmented Generation</strong> — วิธีที่ AI "ค้นหา" ข้อมูลจาก documents ก่อนตอบ</p>
+        <div class="rag-flow">
+          <div class="rag-step">คุณถาม</div><div class="rag-arr">→</div>
+          <div class="rag-step">ระบบหา chunk ที่เกี่ยวข้อง</div><div class="rag-arr">→</div>
+          <div class="rag-step">AI ตอบ</div><div class="rag-arr">→</div>
+          <div class="rag-step rag-reset">จบ — reset</div>
+        </div>
+        <p style="font-size:.8rem;color:var(--text3);margin-top:.5rem">เหมือนให้ AI เปิดหนังสือหาคำตอบทุกครั้งที่ถาม แต่ <strong style="color:var(--red)">ไม่จำอะไรไว้เลย</strong></p>
+      </div>
+      <div class="rag-analogy">
+        <div class="analogy-item">
+          <div class="analogy-icon">📚</div>
+          <div>
+            <div class="analogy-title" style="color:var(--text3)">RAG</div>
+            <div class="analogy-desc">วิ่งไปห้องสมุด → หาหนังสือ → ตอบ → กลับมา<strong style="color:var(--red)">โดยไม่จำอะไร</strong> ทุกครั้งที่ถาม</div>
+          </div>
+        </div>
+        <div class="analogy-item" style="border-color:var(--amber)">
+          <div class="analogy-icon">📓</div>
+          <div>
+            <div class="analogy-title" style="color:var(--amber)">LLM Wiki</div>
+            <div class="analogy-desc">จด<strong style="color:var(--amber)">สมุดโน้ตส่วนตัว</strong>ไว้เรื่อยๆ เจออะไรใหม่เพิ่มเข้าสมุด — ครั้งต่อไปเปิดสมุดตัวเองได้เลย</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -949,11 +1017,39 @@ section:last-of-type{border-bottom:none}
   </div>
 
   <div class="divider"></div>
-  <p class="prose" style="font-size:.875rem;color:var(--text3)">อ้างอิง:</p>
-  <div class="refs">
-    <a class="ref-link" href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">📄 LLM Wiki by Karpathy <span>↗</span></a>
-    <a class="ref-link" href="https://eurekalabs.ai/" target="_blank">🎓 Eureka Labs <span>↗</span></a>
-    <a class="ref-link" href="https://github.com/666ghj/MiroFish" target="_blank">💻 MiroFish Example <span>↗</span></a>
+  <p class="prose" style="font-size:.875rem;color:var(--text3);margin-bottom:1rem">📎 อ้างอิง &amp; แหล่งเรียนรู้เพิ่มเติม</p>
+  <div class="ref-cards">
+
+    <a class="ref-card" href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">
+      <div class="ref-card-icon ref-icon-doc">📄</div>
+      <div class="ref-card-body">
+        <div class="ref-card-type">GitHub Gist · ต้นฉบับ</div>
+        <div class="ref-card-title">LLM Wiki</div>
+        <div class="ref-card-sub">Andrej Karpathy — แนวคิดหลักของ LLM Wiki pattern</div>
+      </div>
+      <span class="ref-card-arrow">↗</span>
+    </a>
+
+    <a class="ref-card" href="https://eurekalabs.ai/" target="_blank">
+      <div class="ref-card-icon ref-icon-edu">🎓</div>
+      <div class="ref-card-body">
+        <div class="ref-card-type">บริษัท · Karpathy</div>
+        <div class="ref-card-title">Eureka Labs</div>
+        <div class="ref-card-sub">AI-native school โดย Karpathy — บริบทของผู้สร้างแนวคิดนี้</div>
+      </div>
+      <span class="ref-card-arrow">↗</span>
+    </a>
+
+    <a class="ref-card ref-card-yt" href="https://www.youtube.com/watch?v=egBoq66lCRc" target="_blank">
+      <div class="ref-card-icon ref-icon-yt">▶</div>
+      <div class="ref-card-body">
+        <div class="ref-card-type">YouTube · 19:19 นาที · ภาษาไทย</div>
+        <div class="ref-card-title">ทำตาม Andrej Karpathy — แค่ 5 นาที AI เก่งขึ้น x10!</div>
+        <div class="ref-card-sub">Everyday with Captain — อธิบาย LLM Wiki เป็นภาษาไทย พร้อมเทคนิคนำไปใช้จริง</div>
+      </div>
+      <span class="ref-card-arrow">↗</span>
+    </a>
+
   </div>
   </div><!-- /content-inner -->
 </section>
